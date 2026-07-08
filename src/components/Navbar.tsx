@@ -1,8 +1,12 @@
 import { motion } from "framer-motion";
 import Container from "./common/Container";
 import { NAVIGATION } from "../constants/navigation";
+import MobileMenu from "./MobileMenu";
+import { useState } from "react";
 
 export default function Navbar() {
+
+  const [menuOpen, setMenuOpen] = useState(false);
   return (
   <motion.header
     initial={{
@@ -42,9 +46,29 @@ export default function Navbar() {
             </a>
           ))}
         </nav>
+                
+        <button
+          onClick={() => setMenuOpen(true)}
+          className="
+          flex
+          flex-col
+          gap-1.5
+          md:hidden
+          "
+        >
 
+          <span className="h-0.5 w-6 bg-white"/>
+
+          <span className="h-0.5 w-6 bg-white"/>
+
+          <span className="h-0.5 w-4 bg-white"/>
+
+        </button>
       </Container>
-
+        <MobileMenu
+          open={menuOpen}
+          onClose={() => setMenuOpen(false)}
+      />
     </motion.header>
   );
 }
