@@ -1,41 +1,39 @@
 import Container from "../components/common/Container";
+import SectionTitle from "../components/common/SectionTitle";
 
-import AboutHeading from "../components/about/AboutHeading";
 import AboutDescription from "../components/about/AboutDescription";
 import AboutCards from "../components/about/AboutCards";
 import AboutImage from "../components/about/AboutImage";
-import AboutStats from "../components/about/AboutStats";
-import AboutButtons from "../components/about/AboutButtons";
 
 export default function About() {
   return (
     <section
       id="about"
-      className="relative py-32"
+      className="py-32"
     >
       <Container>
+        <SectionTitle
+          title="About Me"
+          subtitle="Passionate Informatics Engineering graduate with experience in Web Development and IT Support. I enjoy building clean, responsive, and user-friendly applications."
+        />
+
         <div
           className="
+            mt-20
             grid
             items-center
-            gap-20
+            gap-16
             lg:grid-cols-2
           "
         >
+          <AboutDescription />
+
           <AboutImage />
-
-          <div>
-            <AboutHeading />
-
-            <AboutDescription />
-
-            <AboutButtons />
-          </div>
         </div>
 
-        <AboutStats />
-
-        <AboutCards />
+        <div className="mt-20">
+          <AboutCards />
+        </div>
       </Container>
     </section>
   );

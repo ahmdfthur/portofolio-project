@@ -15,14 +15,14 @@ export default function ExperienceHeading() {
         once: true,
       }}
       transition={{
-        duration: .8,
+        duration: 0.8,
       }}
-      className="mb-20 text-center"
+      className="mb-24 text-center"
     >
       <p
         className="
           uppercase
-          tracking-[0.35em]
+          tracking-[0.4em]
           text-cyan-400
         "
       >
@@ -31,13 +31,27 @@ export default function ExperienceHeading() {
 
       <h2
         className="
-          mt-6
+          mt-5
           text-5xl
           font-black
+          sm:text-6xl
         "
       >
         My Journey
       </h2>
+
+      <div
+        className="
+          mx-auto
+          mt-8
+          h-px
+          w-40
+          bg-gradient-to-r
+          from-transparent
+          via-cyan-400
+          to-transparent
+        "
+      />
     </motion.div>
   );
 }

@@ -1,125 +1,48 @@
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import type { ReactNode, MouseEvent } from "react";
-
-import HeroReflection from "./HeroReflection";
+import { motion } from "framer-motion";
+import type { ReactNode } from "react";
 
 import personal from "../../data/personal";
-import skills from "../../data/skills";
+import heroSkills from "../../data/heroSkills";
 
 export default function HeroCard() {
-  const rotateX = useMotionValue(0);
-  const rotateY = useMotionValue(0);
-
-  const smoothRotateX = useSpring(rotateX, {
-    stiffness: 180,
-    damping: 18,
-  });
-
-  const smoothRotateY = useSpring(rotateY, {
-    stiffness: 180,
-    damping: 18,
-  });
-
-  const shadow = useTransform(
-    smoothRotateY,
-    [-10, 10],
-    [
-      "0px 30px 80px rgba(0,0,0,.35)",
-      "20px 40px 90px rgba(0,0,0,.55)",
-    ]
-  );
-
-  function handleMouseMove(
-    e: MouseEvent<HTMLDivElement>
-  ) {
-    const rect = e.currentTarget.getBoundingClientRect();
-
-    const x = e.clientX - rect.left;
-
-    const y = e.clientY - rect.top;
-
-    const rotateCardX =
-      ((y / rect.height) - 0.5) * -14;
-
-    const rotateCardY =
-      ((x / rect.width) - 0.5) * 14;
-
-    rotateX.set(rotateCardX);
-    rotateY.set(rotateCardY);
-  }
-
-  function handleLeave() {
-    rotateX.set(0);
-    rotateY.set(0);
-  }
-
   return (
     <motion.div
       initial={{
         opacity: 0,
-        x: 80,
+        x: 60,
       }}
       animate={{
         opacity: 1,
         x: 0,
       }}
-      transition={{
-        delay: .45,
-        duration: .9,
+      whileHover={{
+        rotateX: -4,
+        rotateY: 4,
+        scale: 1.02,
       }}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleLeave}
+      transition={{
+        delay: 0.4,
+        duration: 0.8,
+      }}
       style={{
-        rotateX: smoothRotateX,
-        rotateY: smoothRotateY,
         transformStyle: "preserve-3d",
-        boxShadow: shadow,
       }}
       className="
-        relative
         hidden
-        w-[390px]
-        overflow-hidden
-        rounded-[36px]
+        w-[360px]
+        rounded-[32px]
         border
         border-white/10
         bg-white/5
-        p-10
-        backdrop-blur-3xl
+        p-8
+        backdrop-blur-2xl
         lg:block
       "
     >
-      <HeroReflection />
-
-      {/* Glow */}
-
-      <div
-        className="
-          absolute
-          -right-28
-          -top-24
-          h-56
-          w-56
-          rounded-full
-          bg-cyan-400/10
-          blur-[100px]
-        "
-      />
-
       {/* Profile */}
 
-      <div
-        className="
-          relative
-          flex
-          items-center
-          gap-5
-        "
-      >
-        <motion.div
-          whileHover={{
-            scale: 1.08,
-          }}
+      <div className="flex items-center gap-5">
+        <div
           className="
             flex
             h-20
@@ -128,22 +51,21 @@ export default function HeroCard() {
             justify-center
             rounded-full
             bg-gradient-to-br
-            from-neutral-500
-            via-neutral-700
-            to-black
+            from-neutral-600
+            to-neutral-900
             text-2xl
             font-bold
           "
         >
           AF
-        </motion.div>
+        </div>
 
         <div>
-          <h2 className="text-3xl font-bold">
+          <h2 className="text-2xl font-bold">
             {personal.name}
           </h2>
 
-          {personal.roles.map(role => (
+          {personal.roles.map((role) => (
             <p
               key={role}
               className="text-white/60"
@@ -154,10 +76,9 @@ export default function HeroCard() {
         </div>
       </div>
 
-      {/* Info */}
+      {/* Information */}
 
-      <div className="relative mt-12 space-y-6">
-
+      <div className="mt-10 space-y-5">
         <Info
           title="Location"
           value={personal.location}
@@ -172,47 +93,36 @@ export default function HeroCard() {
           title="Experience"
           value={personal.experience}
         />
-
       </div>
 
       {/* Skills */}
 
-      <div className="relative mt-12 flex flex-wrap gap-3">
-
-        {skills.map(skill => (
-
+      <div className="mt-10 flex flex-wrap gap-3">
+        {heroSkills.map((skill) => (
           <Skill key={skill}>
             {skill}
           </Skill>
-
         ))}
-
       </div>
 
       {/* Status */}
 
-      <div className="relative mt-12 flex items-center gap-3">
-
+      <div className="mt-10 flex items-center gap-3">
         <motion.div
           animate={{
-            scale: [1, 1.5, 1],
+            scale: [1, 1.3, 1],
+            opacity: [0.6, 1, 0.6],
           }}
           transition={{
-            repeat: Infinity,
             duration: 2,
+            repeat: Infinity,
           }}
-          className="
-            h-2.5
-            w-2.5
-            rounded-full
-            bg-green-400
-          "
+          className="h-2.5 w-2.5 rounded-full bg-green-500"
         />
 
-        <span className="font-medium text-green-400">
+        <span className="text-green-400">
           {personal.status}
         </span>
-
       </div>
     </motion.div>
   );
@@ -229,15 +139,13 @@ function Info({
 }: InfoProps) {
   return (
     <div className="flex justify-between">
-
-      <span className="text-white/45">
+      <span className="text-white/50">
         {title}
       </span>
 
-      <span className="font-medium text-right">
+      <span className="text-right">
         {value}
       </span>
-
     </div>
   );
 }
@@ -252,8 +160,7 @@ function Skill({
   return (
     <motion.div
       whileHover={{
-        y: -4,
-        scale: 1.04,
+        scale: 1.08,
       }}
       className="
         rounded-full
@@ -264,8 +171,9 @@ function Skill({
         py-2
         text-sm
         transition
-        hover:border-cyan-400/30
-        hover:bg-white/10
+        duration-300
+        hover:border-cyan-400/40
+        hover:bg-cyan-400/10
       "
     >
       {children}
