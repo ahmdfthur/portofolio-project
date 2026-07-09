@@ -2,14 +2,7 @@ import { motion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 
-type Props = {
-  title: string;
-  image: string;
-  description: string;
-  technologies: string[];
-  github: string;
-  demo: string;
-};
+import type { Project } from "../../types/project";
 
 export default function ProjectCard({
   title,
@@ -18,31 +11,43 @@ export default function ProjectCard({
   technologies,
   github,
   demo,
-}: Props) {
+}: Project) {
   return (
     <motion.article
+      initial={{
+        opacity: 0,
+        y: 40,
+      }}
+      whileInView={{
+        opacity: 1,
+        y: 0,
+      }}
+      viewport={{
+        once: true,
+      }}
+      transition={{
+        duration: .6,
+      }}
       whileHover={{
-        y: -10,
+        y: -8,
       }}
       className="
         group
         overflow-hidden
-        rounded-[32px]
+        rounded-[30px]
         border
         border-white/10
-        bg-white/5
-        backdrop-blur-xl
+        bg-white/[0.04]
+        transition-all
+        duration-500
+        hover:border-cyan-400/40
+        hover:shadow-[0_0_50px_rgba(34,211,238,.15)]
       "
     >
-      {/* Image */}
+      {/* IMAGE */}
 
-      <div
-        className="
-          relative
-          h-60
-          overflow-hidden
-        "
-      >
+      <div className="relative h-64 overflow-hidden">
+
         <motion.img
           whileHover={{
             scale: 1.08,
@@ -52,26 +57,37 @@ export default function ProjectCard({
           }}
           src={image}
           alt={title}
-          className="
-            h-full
-            w-full
-            object-cover
-          "
+          className="h-full w-full object-cover"
         />
+
+        {/* overlay */}
 
         <div
           className="
             absolute
             inset-0
+            bg-gradient-to-t
+            from-black
+            via-black/40
+            to-transparent
+          "
+        />
+
+        {/* buttons */}
+
+        <div
+          className="
+            absolute
+            bottom-5
+            left-5
             flex
-            items-center
-            justify-center
-            gap-5
-            bg-black/70
+            gap-3
             opacity-0
-            transition
+            transition-all
             duration-300
             group-hover:opacity-100
+            group-hover:translate-y-0
+            translate-y-4
           "
         >
           <a
@@ -79,14 +95,19 @@ export default function ProjectCard({
             target="_blank"
             rel="noreferrer"
             className="
+              flex
+              items-center
+              gap-2
               rounded-full
               bg-cyan-500
-              p-4
-              transition
-              hover:scale-110
+              px-4
+              py-2
+              text-sm
+              font-medium
             "
           >
-            <ExternalLink size={22} />
+            <ExternalLink size={16} />
+            Demo
           </a>
 
           <a
@@ -94,22 +115,30 @@ export default function ProjectCard({
             target="_blank"
             rel="noreferrer"
             className="
+              flex
+              items-center
+              gap-2
               rounded-full
-              bg-white
-              p-4
-              text-black
-              transition
-              hover:scale-110
+              border
+              border-white/20
+              bg-black/40
+              px-4
+              py-2
+              text-sm
             "
           >
-            <FaGithub size={22} />
+            <FaGithub size={16} />
+            GitHub
           </a>
+
         </div>
+
       </div>
 
-      {/* Content */}
+      {/* CONTENT */}
 
       <div className="p-8">
+
         <h3 className="text-2xl font-bold">
           {title}
         </h3>
@@ -137,9 +166,9 @@ export default function ProjectCard({
               key={tech}
               className="
                 rounded-full
+                bg-cyan-500/10
                 border
-                border-cyan-400/20
-                bg-cyan-400/10
+                border-cyan-500/20
                 px-3
                 py-1
                 text-xs
@@ -150,7 +179,9 @@ export default function ProjectCard({
             </span>
           ))}
         </div>
+
       </div>
+
     </motion.article>
   );
 }

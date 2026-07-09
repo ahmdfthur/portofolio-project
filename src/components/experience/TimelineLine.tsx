@@ -13,7 +13,7 @@ export default function TimelineLine() {
         once: true,
       }}
       transition={{
-        duration: 1.5,
+        duration: 1.2,
       }}
       style={{
         transformOrigin: "top",
@@ -22,6 +22,7 @@ export default function TimelineLine() {
         absolute
         left-1/2
         top-0
+        hidden
         h-full
         w-[2px]
         -translate-x-1/2
@@ -29,6 +30,7 @@ export default function TimelineLine() {
         from-cyan-400
         via-cyan-300
         to-transparent
+        lg:block
       "
     />
   );

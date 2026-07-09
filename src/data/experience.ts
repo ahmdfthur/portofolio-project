@@ -1,57 +1,22 @@
-const experience = [
-  {
-    year: "2024",
-    company: "OK OCE Indonesia",
-    role: "Web Developer Intern",
-    duration: "6 Months",
+import type { Experience } from "../types/experience";
 
-    description:
-      "Developed and maintained web applications using Laravel, React, and MySQL while collaborating with the development team.",
-
-    technologies: [
-      "Laravel",
-      "React",
-      "MySQL",
-      "Git",
-    ],
-  },
-
+const experience: Experience[] = [
   {
     year: "2025",
-
-    company: "Institut Teknologi Sumatera",
-
-    role: "Fresh Graduate",
-
-    duration: "Bachelor Degree",
-
+    title: "Web Developer Intern",
+    company: "OK OCE Indonesia",
     description:
-      "Graduated from Informatics Engineering with interests in Web Development and IT Support.",
-
-    technologies: [
-      "React",
-      "TypeScript",
-      "Node.js",
-    ],
+      "Developed and maintained web applications using Laravel. Collaborated with the development team to build responsive interfaces, improve existing systems, and implement new features.",
+    type: "work",
   },
 
   {
-    year: "NOW",
-
-    company: "Open To Work",
-
-    role: "Looking For Opportunity",
-
-    duration: "Full Time",
-
+    year: "2024",
+    title: "Bachelor of Informatics Engineering",
+    company: "Institut Teknologi Sumatera (ITERA)",
     description:
-      "Actively seeking opportunities as IT Support or Web Developer while continuously learning modern technologies.",
-
-    technologies: [
-      "Problem Solving",
-      "Communication",
-      "Learning",
-    ],
+      "Graduated with a Bachelor's degree in Informatics Engineering. Focused on software engineering, databases, web development, and system analysis.",
+    type: "education",
   },
 ];
 
