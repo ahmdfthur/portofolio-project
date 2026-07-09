@@ -1,21 +1,30 @@
+import { motion } from "framer-motion";
+
+import socials from "../../data/socials";
+import ContactSocialCard from "./ContactSocialCard";
+
 export default function ContactSocials() {
   return (
-    <div
-      className="
-        flex
-        h-full
-        items-center
-        justify-center
-        rounded-[32px]
-        border
-        border-dashed
-        border-white/10
-        bg-white/5
-      "
+    <motion.div
+      variants={{
+        hidden: {},
+        show: {
+          transition: {
+            staggerChildren: 0.15,
+          },
+        },
+      }}
+      initial="hidden"
+      whileInView="show"
+      viewport={{ once: true }}
+      className="space-y-6"
     >
-      <p className="text-white/40">
-        Social cards coming in Part 2...
-      </p>
-    </div>
+      {socials.map((social) => (
+        <ContactSocialCard
+          key={social.name}
+          {...social}
+        />
+      ))}
+    </motion.div>
   );
 }

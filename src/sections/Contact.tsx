@@ -3,6 +3,7 @@ import Container from "../components/common/Container";
 import ContactHeading from "../components/contact/ContactHeading";
 import ContactInfo from "../components/contact/ContactInfo";
 import ContactSocials from "../components/contact/ContactSocials";
+import ContactActions from "../components/contact/ContactActions";
 
 export default function Contact() {
   return (
@@ -21,7 +22,11 @@ export default function Contact() {
             lg:grid-cols-2
           "
         >
-          <ContactInfo />
+          <div className="space-y-8">
+            <ContactInfo />
+
+            <ContactActions />
+          </div>
 
           <ContactSocials />
         </div>
