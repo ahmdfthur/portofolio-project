@@ -5,6 +5,7 @@ import About from "./sections/About";
 import Experience from "./sections/Experience";
 import Skills from "./sections/Skills";
 import Projects from "./sections/Projects";
+import Contact from "./sections/Contact";
 
 function App() {
   return (
@@ -20,6 +21,8 @@ function App() {
       <Skills />
 
       <Projects />
+
+      <Contact />
     </main>
   );
 }
