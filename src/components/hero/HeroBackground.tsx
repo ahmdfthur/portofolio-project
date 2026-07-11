@@ -1,3 +1,5 @@
+import heroVideo from "../../assets/videos/hero-video.mp4";
+
 type HeroBackgroundProps = {
   children: React.ReactNode;
 };
@@ -7,7 +9,6 @@ export default function HeroBackground({
 }: HeroBackgroundProps) {
   return (
     <section className="relative h-screen overflow-hidden">
-
       {/* VIDEO */}
 
       <video
@@ -15,10 +16,11 @@ export default function HeroBackground({
         muted
         loop
         playsInline
+        preload="auto"
         className="absolute inset-0 h-full w-full object-cover"
       >
         <source
-          src="/src/assets/videos/hero-video.mp4"
+          src={heroVideo}
           type="video/mp4"
         />
       </video>
@@ -43,11 +45,8 @@ export default function HeroBackground({
       {/* Content */}
 
       <div className="relative z-30 h-full">
-
         {children}
-
       </div>
-
     </section>
   );
 }
