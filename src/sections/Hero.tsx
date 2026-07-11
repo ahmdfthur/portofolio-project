@@ -15,10 +15,17 @@ export default function Hero() {
           relative
           z-20
           flex
-          h-full
+          flex-col
           items-center
-          justify-between
-          gap-20
+          justify-center
+          gap-12
+          pt-24
+          pb-16
+          lg:h-full
+          lg:flex-row
+          lg:justify-between
+          lg:gap-20
+          lg:py-0
         "
       >
         <HeroContent />

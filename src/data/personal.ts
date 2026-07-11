@@ -13,6 +13,14 @@ const personal = {
   experience: "OK OCE Indonesia",
 
   status: "Available for Work",
+
+  email: "alpaccaa21@gmail.com",
+
+  cv: "/cv.pdf",
+
+  github: "...",
+
+  linkedin: "...",
 };
 
 export default personal;

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import personal from "../../data/personal";
 
 import {
   Copy,
@@ -24,7 +25,7 @@ export default function ContactActions() {
       }
 
       await navigator.clipboard.writeText(
-        "alpaccaa21@gmail.com"
+        personal.email
       );
 
       setSuccess(true);
@@ -78,7 +79,7 @@ export default function ContactActions() {
         {/* CV */}
 
         <a
-          href="/cv.pdf"
+          href={personal.cv}
           download
           className="
             flex

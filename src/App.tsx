@@ -1,27 +1,52 @@
+import {
+  Suspense,
+  lazy,
+} from "react";
+
 import Hero from "./sections/Hero";
-import About from "./sections/About";
-import Experience from "./sections/Experience";
-import Skills from "./sections/Skills";
-import Projects from "./sections/Projects";
-import Contact from "./sections/Contact";
-import Footer from "./sections/Footer";
+
+const About = lazy(
+  () => import("./sections/About")
+);
+
+const Experience = lazy(
+  () => import("./sections/Experience")
+);
+
+const Skills = lazy(
+  () => import("./sections/Skills")
+);
+
+const Projects = lazy(
+  () => import("./sections/Projects")
+);
+
+const Contact = lazy(
+  () => import("./sections/Contact")
+);
+
+const Footer = lazy(
+  () => import("./sections/Footer")
+);
 
 export default function App() {
   return (
     <>
       <Hero />
 
-      <About />
+      <Suspense fallback={null}>
+        <About />
 
-      <Experience />
+        <Experience />
 
-      <Skills />
+        <Skills />
 
-      <Projects />
+        <Projects />
 
-      <Contact />
+        <Contact />
 
-      <Footer />
+        <Footer />
+      </Suspense>
     </>
   );
 }

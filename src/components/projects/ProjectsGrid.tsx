@@ -29,7 +29,13 @@ export default function ProjectsGrid() {
 
       <motion.div
         layout
-        className="grid gap-10 lg:grid-cols-2"
+        className="
+          mt-10
+          grid
+          gap-6
+          lg:grid-cols-2
+          lg:gap-10
+        "
       >
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project) => (
@@ -38,7 +44,7 @@ export default function ProjectsGrid() {
               layout
               initial={{
                 opacity: 0,
-                scale: .95,
+                scale: 0.95,
               }}
               animate={{
                 opacity: 1,
@@ -46,12 +52,10 @@ export default function ProjectsGrid() {
               }}
               exit={{
                 opacity: 0,
-                scale: .95,
+                scale: 0.95,
               }}
             >
-              <ProjectCard
-                {...project}
-              />
+              <ProjectCard {...project} />
             </motion.div>
           ))}
         </AnimatePresence>

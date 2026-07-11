@@ -26,7 +26,7 @@ export default function ProjectCard({
         once: true,
       }}
       transition={{
-        duration: .6,
+        duration: 0.6,
       }}
       whileHover={{
         y: -8,
@@ -34,7 +34,7 @@ export default function ProjectCard({
       className="
         group
         overflow-hidden
-        rounded-[30px]
+        rounded-[24px]
         border
         border-white/10
         bg-white/[0.04]
@@ -46,21 +46,26 @@ export default function ProjectCard({
     >
       {/* IMAGE */}
 
-      <div className="relative h-64 overflow-hidden">
-
+      <div
+        className="
+          relative
+          h-48
+          overflow-hidden
+          sm:h-56
+          lg:h-64
+        "
+      >
         <motion.img
+          src={image}
+          alt={title}
           whileHover={{
             scale: 1.08,
           }}
           transition={{
-            duration: .5,
+            duration: 0.5,
           }}
-          src={image}
-          alt={title}
           className="h-full w-full object-cover"
         />
-
-        {/* overlay */}
 
         <div
           className="
@@ -73,21 +78,19 @@ export default function ProjectCard({
           "
         />
 
-        {/* buttons */}
-
         <div
           className="
             absolute
-            bottom-5
-            left-5
+            bottom-4
+            left-4
             flex
-            gap-3
+            gap-2
+            translate-y-4
             opacity-0
             transition-all
             duration-300
-            group-hover:opacity-100
             group-hover:translate-y-0
-            translate-y-4
+            group-hover:opacity-100
           "
         >
           <a
@@ -100,13 +103,15 @@ export default function ProjectCard({
               gap-2
               rounded-full
               bg-cyan-500
-              px-4
+              px-3
               py-2
-              text-sm
-              font-medium
+              text-xs
+              font-semibold
+              sm:px-4
+              sm:text-sm
             "
           >
-            <ExternalLink size={16} />
+            <ExternalLink size={15} />
             Demo
           </a>
 
@@ -122,32 +127,45 @@ export default function ProjectCard({
               border
               border-white/20
               bg-black/40
-              px-4
+              px-3
               py-2
-              text-sm
+              text-xs
+              sm:px-4
+              sm:text-sm
             "
           >
-            <FaGithub size={16} />
+            <FaGithub size={15} />
             GitHub
           </a>
-
         </div>
-
       </div>
 
       {/* CONTENT */}
 
-      <div className="p-8">
-
-        <h3 className="text-2xl font-bold">
+      <div
+        className="
+          p-5
+          sm:p-6
+          lg:p-8
+        "
+      >
+        <h3
+          className="
+            text-xl
+            font-bold
+            sm:text-2xl
+          "
+        >
           {title}
         </h3>
 
         <p
           className="
-            mt-5
+            mt-4
+            text-sm
             leading-7
             text-white/60
+            sm:text-base
           "
         >
           {description}
@@ -155,7 +173,7 @@ export default function ProjectCard({
 
         <div
           className="
-            mt-6
+            mt-5
             flex
             flex-wrap
             gap-2
@@ -166,22 +184,22 @@ export default function ProjectCard({
               key={tech}
               className="
                 rounded-full
-                bg-cyan-500/10
                 border
                 border-cyan-500/20
+                bg-cyan-500/10
                 px-3
                 py-1
-                text-xs
+                text-[11px]
+                font-medium
                 text-cyan-300
+                sm:text-xs
               "
             >
               {tech}
             </span>
           ))}
         </div>
-
       </div>
-
     </motion.article>
   );
 }

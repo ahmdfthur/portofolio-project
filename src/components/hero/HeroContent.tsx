@@ -17,24 +17,35 @@ export default function HeroContent() {
       className="
         relative
         z-20
+        mx-auto
         max-w-3xl
+        text-center
+        lg:mx-0
+        lg:text-left
       "
     >
       <HeroBadge />
 
-      <div className="mt-8">
+      <div className="mt-6">
         <HeroHeading />
       </div>
 
-      <div className="mt-8">
+      <div className="mt-6">
         <HeroDescription />
       </div>
 
-      <div className="mt-10">
+      <div
+        className="
+          mt-8
+          flex
+          justify-center
+          lg:justify-start
+        "
+      >
         <HeroButtons />
       </div>
 
-      <div className="mt-16">
+      <div className="mt-10">
         <HeroStats />
       </div>
     </motion.div>
