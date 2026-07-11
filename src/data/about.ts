@@ -4,7 +4,7 @@ const about = {
   subtitle: "Fresh Graduate Informatics Engineering",
 
   description:
-    "Saya adalah Fresh Graduate Teknik Informatika ITERA yang memiliki ketertarikan pada Web Development dan IT Support. Saya memiliki pengalaman sebagai Web Developer Intern di OK OCE Indonesia dan senang membangun aplikasi modern menggunakan React, TypeScript, Laravel, Node.js, dan MySQL.",
+    "Saya merupakan lulusan Teknik Informatika dari Institut Teknologi Sumatera (IPK 3,45) dengan keahlian di bidang Web Development & Design serta IT Support. Memiliki pengalaman dalam merancang antarmuka website sekaligus membangun arsitektur sistem yang fungsional dan responsif. Saya terampil melakukan troubleshooting perangkat keras/lunak, mengolah data proyek dengan Microsoft Office, serta memiliki minat kuat pada dokumentasi teknikal untuk menyusun panduan sistem yang terstruktur. Sebagai pribadi yang adaptif dan analitis, saya siap berkontribusi optimal dalam pengembangan web, dukungan teknis, dan pengelolaan dokumentasi sistem.",
 
   highlights: [
     {
@@ -14,7 +14,7 @@ const about = {
 
     {
       title: "Experience",
-      value: "Web Developer Intern",
+      value: "Web Developer & UI UX Design.",
     },
 
     {
@@ -24,7 +24,7 @@ const about = {
 
     {
       title: "Focus",
-      value: "Web Development",
+      value: "Web Development & IT Support",
     },
   ],
 

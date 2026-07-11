@@ -18,9 +18,9 @@ const personal = {
 
   cv: "/cv.pdf",
 
-  github: "...",
+  github: "https://github.com/ahmdfthur",
 
-  linkedin: "...",
+  linkedin: "https://www.linkedin.com/in/ahmad-fathur-2277a3149",
 };
 
 export default personal;
