@@ -1,8 +1,9 @@
 import type { Project } from "../types/project";
 
 import portfolio from "../assets/images/projects/portfolio.webp";
-import weather from "../assets/images/projects/weather.webp";
+import yayasan from "../assets/images/projects/yayasan.webp";
 import quote from "../assets/images/projects/quote-machine.webp";
+import ypi from "../assets/images/projects/ypi.webp";
 
 const projects: Project[] = [
   {
@@ -28,12 +29,12 @@ const projects: Project[] = [
   },
 
   {
-    title: "Weather App",
+    title: "Penilaian Kinerja Guru Yayasan Baitul Muslim",
 
-    image: weather,
+    image: yayasan,
 
     description:
-      "Realtime weather application using public weather API with responsive design.",
+      "Website Penilaian Kinerja Guru Yayasan Baitul Muslim yang dibangun menggunakan React. Website ini dirancang untuk memudahkan proses penilaian kinerja guru dengan antarmuka yang responsif dan interaktif.",
 
     technologies: [
       "React",
@@ -41,7 +42,7 @@ const projects: Project[] = [
       "Tailwind CSS",
     ],
 
-    github: "https://github.com/ahmdfthur",
+    github: "https://github.com/ahmdfthur/proyek-akhir-yayasan",
 
     demo: "#",
 
@@ -49,20 +50,41 @@ const projects: Project[] = [
   },
 
   {
-    title: "Random Quote Machine",
+    title: "Bandar Lampung Market & Health - GIS",
 
     image: quote,
 
     description:
-      "FreeCodeCamp Random Quote Machine built with React and external API.",
+      "Sistem Informasi Geografis (SIG) ini dirancang untuk membantu pengguna mencari informasi lokasi fasilitas umum khususnya Rumah Sakit dan Pasar yang ada di Bandar Lampung. Sistem ini memanfaatkan peta interaktif berbasis Leaflet.js",
 
     technologies: [
-      "React",
-      "TypeScript",
+      "Laravel",
+      "Leaflet.js",
       "API",
     ],
 
-    github: "https://github.com/ahmdfthur",
+    github: "https://github.com/ahmdfthur/gis-market-health",
+
+    demo: "#",
+
+    featured: false,
+  },
+
+   {
+    title: "Sistem Informasi Sekolah Berbasis Web",
+
+    image: ypi,
+
+    description:
+      "Sistem Informasi Sekolah dirancang secara interaktif dan informatif, memfasilitasi akses informasi, pengumuman, layanan Sekolah, berita lokal, dan potensi sekolah seperti prestasi , galeri dokumentasi kegiatan siswa sekolah.",
+
+    technologies: [
+      "Laravel",
+      "Agile",
+      "API",
+    ],
+
+    github: "https://github.com/ahmdfthur/SMPYPI1",
 
     demo: "#",
 
